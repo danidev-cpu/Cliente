@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Practica 2</title>
+    </head>
+    <body>
+        <form>
+            <input type="number" id="input_id" />
+            <button type="button" id="boton">Enviar</button>
+        </form>
+
+        <div id="contenedor" class="container"></div>
+        <p id="titulo"></p>
+        <p id="estado"></p>
+        <div id="errores" style="color: red"></div>
+        <script>
+            let contenedor = document.getElementById("contenedor");
+            let input_id = document.getElementById("input_id");
+            let errores = document.getElementById("errores");
+            let boton = document.getElementById("boton");
+            let titulo = document.getElementById("titulo");
+            let estado = document.getElementById("estado");
+
+            boton.addEventListener("click", (event) => {
+                event.preventDefault();
+                fetch(`https://dummyjson.com/products/${input_id.value}`)
+                    .then((response) => {
+                        if (response.ok) {
+                            return response.json();
+                        } else {
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                    })
+                    .then((data) => {
+                        errores.textContent = "";
+
+                        if (data.id) {
+                            console.log(input_id.value);
+                            showProduct(data);
+                            sendData({
+                                id: data.id,
+                                title: data.title,
+                                price: data.price,
+                            });
+                        } else {
+                            errores.textContent = "No se encontraron datos";
+                        }
+                    })
+                    .catch((error) => {
+                        contenedor.innerHTML = "";
+                        console.error("Error en la petición:", error);
+                        errores.textContent = "Error en la peticion";
+                    });
+            });
+
+            function sendData(product) {
+                fetch("https://httpbin.org/post", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(product),
+                })
+                    .then((response) => {
+                        estado.textContent = `Response Status: ${response.status}`;
+                        if (!response.ok) {
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then((data) => {
+                        errores.textContent = "";
+                        if (data.json && data.json.title) {
+                            titulo.textContent = data.json.title;
+                        } else {
+                            errores.textContent = "No se encontraron datos";
+                        }
+                    })
+                    .catch((error) => {
+                        console.error("Error en la petición:", error);
+                        errores.textContent = "Error en la peticion";
+                    });
+            }
+
+            function showProduct(data) {
+                contenedor.innerHTML += `<p> ID: ${data.id}</p>`;
+                contenedor.innerHTML += `<p> Titulo : ${data.title}</p>`;
+                contenedor.innerHTML += `<p>Precio: $${data.price.toFixed(2)}</p>`;
+            }
+        </script>
+    </body>
+</html>
