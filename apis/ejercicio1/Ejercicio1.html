@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Ejercicio1</title>
+    </head>
+    <body>
+        <h1>Latitud</h1>
+        <main></main>
+        <script>
+            var main = document.querySelector("main");
+            navigator.geolocation.getCurrentPosition((pos) => {
+                if (pos.coords.latitude < 0) {
+                    document.body.style.backgroundColor = "green";
+                } else if (pos.coords.latitude > 0) {
+                    document.body.style.backgroundColor = "blue";
+                } else {
+                    document.body.style.backgroundColor = "yellow";
+                }
+            });
+        </script>
+    </body>
+</html>

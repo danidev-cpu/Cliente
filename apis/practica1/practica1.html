@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Nuevo vídeo</title>
+    </head>
+    <body>
+        <p id="countdown">5 segundos</p>
+        <a id="notification" href="practica1-video.html" hidden>
+            Nuevo vídeo publicado: haz clic para verlo
+        </a>
+
+        <script>
+            function timeout(ms) {
+                return new Promise((resolve) => setTimeout(resolve, ms));
+            }
+
+            async function startCountdown() {
+                const countdown = document.querySelector("#countdown");
+                const notification = document.querySelector("#notification");
+
+                for (let seconds = 5; seconds >= 0; seconds--) {
+                    countdown.textContent = `${seconds} segundos`;
+                    if (seconds > 0) {
+                        await timeout(1000);
+                    }
+                }
+
+                notification.hidden = false;
+            }
+
+            startCountdown();
+        </script>
+    </body>
+</html>

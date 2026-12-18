@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Vídeo nuevo</title>
+    </head>
+    <body>
+        <video id="video" src="../ejercicio2/video2.mp4" width="700px">
+            No se ha podido cargar el vídeo
+        </video>
+        <p id="duration"></p>
+
+        <script>
+            const video = document.querySelector("#video");
+            const duration = document.querySelector("#duration");
+
+            video.addEventListener("click", () => {
+                if (video.paused) {
+                    video.play();
+                } else {
+                    video.pause();
+                }
+            });
+
+            video.addEventListener("contextmenu", (event) => {
+                event.preventDefault();
+
+                const minutes = Math.floor(video.duration / 60);
+                const seconds = Math.floor(video.duration % 60);
+                duration.textContent = `Duración total: ${minutes}:${seconds.toString().padStart(2, "0")}`;
+            });
+        </script>
+    </body>
+</html>

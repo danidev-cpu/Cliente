@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Ejercicio 2</title>
+    </head>
+    <body>
+        <video src="video2.mp4" width="70%" controls>
+            No se puede mostrar el vídeo en este navegador
+        </video>
+        <select name="velocidades" id="velocidades">
+            <option value="0.5">x0.5</option>
+            <option value="1">x1</option>
+            <option value="2">x2</option>
+        </select>
+        <script>
+            let video = document.querySelector("video");
+            let select = document.querySelector("select");
+
+            select.addEventListener("change", () => {
+                video.playbackRate = select.value;
+            });
+        </script>
+    </body>
+</html>
